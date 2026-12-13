@@ -13,22 +13,28 @@
     padding: 0;
   }
 
-  body {
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background: transparent;
-    overflow: hidden;
     font-family: 'Cinzel', Georgia, serif;
   }
 
-  .container {
+  /* Base 250x275 design canvas that scales smoothly to fit the Notion iframe */
+  .scale-stage {
+    width: 250px;
+    height: 275px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 13px;
-    padding: 12px;
+    transform-origin: center center;
+    flex-shrink: 0;
   }
 
   /* Balanced medium-thick gold band with drop shadow */
@@ -208,12 +214,13 @@
     letter-spacing: 1.8px;
     color: #5c4632;
     text-align: center;
+    white-space: nowrap;
   }
 </style>
 </head>
 <body>
 
-<div class="container">
+<div class="scale-stage" id="stage">
   <div class="grand-bezel">
     <div class="dial" id="dial">
       <div class="railway-ring"></div>
@@ -229,11 +236,12 @@
     </div>
   </div>
 
-  <div class="floating-date" id="floating-date">SATURDAY, DEC 12, 2026</div>
+  <div class="floating-date" id="floating-date">SUNDAY, DEC 13, 2026</div>
 </div>
 
 <script>
   const dial = document.getElementById('dial');
+  const stage = document.getElementById('stage');
   const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
   for (let i = 0; i < 60; i++) {
@@ -273,9 +281,19 @@
     document.getElementById('floating-date').textContent = now.toLocaleDateString('en-US', dateOptions).toUpperCase();
   }
 
+  function resizeClock() {
+    const scaleX = window.innerWidth / 250;
+    const scaleY = window.innerHeight / 275;
+    const scale = Math.min(scaleX, scaleY);
+    stage.style.transform = `scale(${scale})`;
+  }
+
+  window.addEventListener('resize', resizeClock);
+  resizeClock();
   updateClock();
   setInterval(updateClock, 1000);
 </script>
 
 </body>
 </html>
+
